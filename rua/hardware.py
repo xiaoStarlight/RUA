@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 
 from PySide6.QtCore import QObject, Signal
 
-from so_arm_depth import DepthFrame, capture_rgbd, realsense_usb
+from .depth import DepthFrame, capture_rgbd, realsense_usb
 
 
 SERVO_IDS = tuple(range(1, 7))

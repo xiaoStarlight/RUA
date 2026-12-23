@@ -19,10 +19,10 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QMessageBox
 from scservo_sdk.scservo_def import INST_READ, INST_SYNC_WRITE, INST_WRITE
 
-from so_arm_api import DashboardState
-from so_arm_hardware import SERVO_IDS
-from so_arm_limits import ServoLimitStore
-from so_arm_viewer import MainWindow
+from rua.api import DashboardState
+from rua.hardware import SERVO_IDS
+from rua.limits import ServoLimitStore
+from rua.viewer import MainWindow
 
 
 class SimulatedBus:
@@ -290,7 +290,7 @@ class ServoViewerTests(unittest.TestCase):
         state.set_servo_snapshot(sample)
         self.assertTrue(settled())
         self.assertEqual(state.joint_test(4)['phase'], 'baseline_restored')
-        with patch('so_arm_api.time.monotonic', return_value=stamp + 3):
+        with patch('rua.api.time.monotonic', return_value=stamp + 3):
             self.assertFalse(settled())
             self.assertFalse(state.status()['servo_sample_fresh'])
 

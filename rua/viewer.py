@@ -34,13 +34,12 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from so_arm_depth import DepthFrame, FAR_MM, MAX_DEPTH_AGE, NEAR_MM
-from so_arm_hardware import CameraWorker, SERVO_IDS, ServoWorker
-from so_arm_api import DashboardState, LocalAPIBridge, LocalAPIServer
-from so_arm_api import JointTestActions, POSE_TOLERANCE_RAW
-from so_arm_joint_tests import JointTestStore
-from so_arm_limits import ServoLimitStore
-from so_arm_poses import PoseStore
+from .api import DashboardState, JointTestActions, LocalAPIBridge, LocalAPIServer, POSE_TOLERANCE_RAW
+from .depth import DepthFrame, FAR_MM, MAX_DEPTH_AGE, NEAR_MM
+from .hardware import CameraWorker, SERVO_IDS, ServoWorker
+from .joint_tests import JointTestStore
+from .limits import ServoLimitStore
+from .poses import PoseStore
 
 
 JOINT_NAMES = {

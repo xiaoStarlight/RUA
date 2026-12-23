@@ -16,7 +16,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from PySide6.QtCore import QObject, Signal
 
-from so_arm_depth import DepthFrame
+from .depth import DepthFrame
 
 
 # Coarse pose comparison in encoder counts. Never used for register verification,

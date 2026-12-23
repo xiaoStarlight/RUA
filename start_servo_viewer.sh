@@ -18,4 +18,5 @@ fi
 source "$CONDA_SH"
 conda activate lerobot
 export PYTHONPATH="$SEEED_SDK_DIR${PYTHONPATH:+:$PYTHONPATH}"
-exec python "$SCRIPT_DIR/so_arm_viewer.py" "$@"
+cd -- "$SCRIPT_DIR"
+exec python -m rua "$@"

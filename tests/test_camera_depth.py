@@ -20,10 +20,10 @@ from PySide6.QtGui import QImage
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication
 
-from so_arm_api import DashboardState, LocalAPIServer
-from so_arm_depth import DepthFrame, MAX_DEPTH_AGE, match_device, realsense_usb
-from so_arm_hardware import CameraWorker
-from so_arm_viewer import CameraPanel
+from rua.api import DashboardState, LocalAPIServer
+from rua.depth import DepthFrame, MAX_DEPTH_AGE, match_device, realsense_usb
+from rua.hardware import CameraWorker
+from rua.viewer import CameraPanel
 
 try:
     import pyrealsense2 as rs
