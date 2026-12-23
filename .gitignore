@@ -1,0 +1,14 @@
+# Python environments and local caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+
+# Local hardware sessions and original photos; publish only docs/images/ copies
+/HANDOFF.md
+/handoff/
+/README.RUA.draft.md
+/arm_and_computer.jpg
+/view.jpg
