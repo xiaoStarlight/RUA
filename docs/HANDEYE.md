@@ -1,6 +1,6 @@
 # ChArUco 手眼标定
 
-[RUA 首页](../README.md) · [采集窗口](../rua/handeye_capture.py) · [求解与验证](../rua/handeye.py)
+[RUA 首页](../README.zh-CN.md) · [采集窗口](../rua/handeye_capture.py) · [求解与验证](../rua/handeye.py)
 
 标定窗口用于手动摆姿、自动采集和离线求解。标定、测高和手动引导只读取力矩状态和遥测。每轮独立保存图像、关节读数和诊断结果。[自动悬停](#红块自动横向悬停)、[试抓与入盒](#红块试抓与入盒)会使能和驱动实机。参考[实机记录与排障笔记](experiments/2027-01-01/README.md)了解工作台布置和参数依据。
 

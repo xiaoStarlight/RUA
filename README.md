@@ -1,5 +1,6 @@
 <p align="center">
-  <a href="README.md">🇬🇧 English</a> · <a href="README.zh-CN.md">🇨🇳 中文</a>
+  <a href="README.md"><kbd>🇬🇧 English</kbd></a>
+  <a href="README.zh-CN.md"><kbd>🇨🇳 中文</kbd></a>
 </p>
 
 # RUA · Robot-Use Agent
