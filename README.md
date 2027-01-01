@@ -2,7 +2,19 @@
 
 **面向 SO-ARM101 的智能体交互与机械臂控制平台**
 
-[控制台使用指南](docs/USER_GUIDE.md) · [Agent 接口文档](docs/AI_API.md) · [舵机 ID 对照](#硬件适配舵机-id-映射) · [启动与测试](#启动与测试)
+[控制台使用指南](docs/USER_GUIDE.md) · [Agent 接口文档](docs/AI_API.md) · [ChArUco 手眼标定](docs/HANDEYE.md) · [舵机 ID 对照](#硬件适配舵机-id-映射) · [启动与测试](#启动与测试)
+
+[红块自动横向悬停](docs/HANDEYE.md#红块自动横向悬停)使用双相机定位、腕部视觉反馈和 SO-101 局部逆运动学。机械臂可从满足条件的支撑位自动抬升并分步对齐。实机模式依赖本机的标定、夹指模型和六轴限位。
+
+[红块试抓与入盒](docs/HANDEYE.md#红块试抓与入盒)支持原位张爪、下探、负载检测和短距离试抬。固定相机确认红块升高后，可将它放回板面或搬到本机工作台的白色内衬纸盒中。
+
+## 实机项目展示：红块视觉闭环抓取入盒
+
+![RUA SO-ARM101 visual pick and place](docs/images/rua-pick-and-place.webp)
+
+2027-01-01，RUA 完成 SO-ARM101 的实机视觉闭环抓取入盒：自动张爪、调直、下探、闭爪、D455 试抬确认、搬运、松爪和落点复核。搬运过程中固定相机多次被机械臂遮挡，控制器仍通过腕部视角、盒沿和关节回读完成放置。
+
+**求职展示素材：** [中文实机复核与工程经验](docs/experiments/2027-01-01/README.md) · [English portfolio summary](docs/experiments/2027-01-01/README.en.md) · [GitHub Release v1.1.0](https://github.com/xiaoStarlight/RUA/releases/tag/v1.1.0)
 
 RUA 通过本机 HTTP API 将 SO-ARM101 的双相机画面、关节遥测和运动控制开放给外部智能体（Agent）。Agent 可根据视觉反馈分步调整机械臂，操作者可在同一控制台上监看执行过程、接管控制或触发软件急停。
 
@@ -42,7 +54,7 @@ RUA 通过本机 HTTP API 将 SO-ARM101 的双相机画面、关节遥测和运�
 - **界面刷新与串口通信解耦。** 控制台根据目标位置、速度和经过时间估算滑块进度，独立显示舵机实测位置。动画刷新不触发额外的串口读写。
 - **人工接管与会话隔离。** 触发软件急停后，RUA 锁定运动、撤销 Agent 会话、取消排队动作，并向六个舵机发送失能命令，逐个核对结果。解除急停后需重新授权，旧指令不会自动重放。
 
-**22 项离线回归测试全部通过。** [控制台与舵机测试](tests/test_servo_viewer.py)使用模拟串口和离屏 GUI，逐帧比较开关动画时的串口通信，并验证人工接管、急停及异常处理。[相机与深度测试](tests/test_camera_depth.py)使用合成 RGB-D 帧验证深度配对、无效像素处理和帧过期行为。
+**离线回归测试。** [控制台与舵机测试](tests/test_servo_viewer.py)使用模拟串口和离屏 GUI，逐帧比较开关动画时的串口通信，并验证人工接管、急停及异常处理。[相机与深度测试](tests/test_camera_depth.py)使用合成 RGB-D 帧验证深度配对、无效像素处理和帧过期行为。[手眼标定测试](tests/test_handeye.py)验证只读采集、反向编号、标定板移动检查和合成外参恢复。
 
 ## 硬件适配：舵机 ID 映射
 

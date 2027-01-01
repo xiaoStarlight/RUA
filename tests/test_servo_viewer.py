@@ -84,6 +84,8 @@ class SimulatedBus:
             error = self.faults.get(sid, 0)
             if address == 40:
                 data = struct.pack('<BBH', *self.goals.get(sid, (0, 0, 0)))
+                if payload[0] == 31 and sid in self.positions:
+                    data += bytes(12) + struct.pack('<HHHBBxxBxxH', self.positions[sid], 0, 0, 120, 30, 0, 0)
             elif address == 56:
                 if sid not in self.positions:
                     return len(packet)

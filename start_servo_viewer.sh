@@ -19,4 +19,15 @@ source "$CONDA_SH"
 conda activate lerobot
 export PYTHONPATH="$SEEED_SDK_DIR${PYTHONPATH:+:$PYTHONPATH}"
 cd -- "$SCRIPT_DIR"
+if [[ "${1:-}" == "--rgb-hover" ]]; then
+    shift
+    exec python -m rua.rgb_hover "$@"
+fi
+if [[ "${1:-}" == "--height" ]]; then
+    exec python -m rua.handeye_capture "$@"
+fi
+if [[ "${1:-}" == "--handeye" ]]; then
+    shift
+    exec python -m rua.handeye_capture "$@"
+fi
 exec python -m rua "$@"
