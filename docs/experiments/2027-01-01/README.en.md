@@ -4,7 +4,7 @@
 
 ![Three-view real-world pick and place demo](../../images/rua-pick-and-place.webp)
 
-## Portfolio summary
+## Technical summary
 
 I built RUA as an agent-facing control and observation layer for SO-ARM101 and completed the first full real-world visual closed-loop task today. The arm started from a supported pose, localized a red cube, approached it, closed the gripper, verified the lift with an RGB-D camera, carried the cube to a lined box, released it, and verified the final placement.
 
@@ -28,4 +28,4 @@ The first placement attempt stopped because the arm occluded the ChArUco board f
 
 The cube was successfully placed. The final empty-gripper retreat stopped early because shoulder static error exceeded the configured tracking tolerance. I kept that result explicit, replayed the run offline, and added a separate empty-gripper clearance and post-release visual check to the next version.
 
-See the Chinese report for the full timeline, implementation details and data links. The public release contains a 59-second edited showcase with 1×/2×/4× speed labels, both original videos, and a one-page portfolio PDF.
+See the Chinese report for the full timeline, implementation details and data links. The public release contains a 59-second edited technical demonstration with 1×/2×/4× speed labels, both original videos, and a one-page technical project PDF.

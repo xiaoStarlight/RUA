@@ -4,7 +4,7 @@
 
 ![三视角实机抓取入盒演示](../../images/rua-pick-and-place.webp)
 
-## 求职项目摘要
+## 技术摘要
 
 我为 SO-ARM101 构建了一套可由 Agent 观察和控制的机械臂平台，并在今天完成了第一次完整的实机视觉闭环任务：机械臂从支撑位出发，定位红色方块，自动下探、闭爪、试抬确认、搬运到纸盒、松爪并由另一视角复核落点。
 
@@ -62,10 +62,10 @@ SO-ARM101 夹爪只有一侧活动，闭合会改变夹持中心。控制器没�
 
 ## 公开素材
 
-- [三视角 59 秒求职展示视频](https://github.com/xiaoStarlight/RUA/releases/download/v1.1.0/RUA-pick-and-place.mp4)（必要阶段加速，画面持续标记 1×/2×/4×）
+- [三视角 59 秒技术演示视频](https://github.com/xiaoStarlight/RUA/releases/download/v1.1.0/RUA-pick-and-place.mp4)（必要阶段加速，画面持续标记 1×/2×/4×）
 - [Linux 控制台原速录屏](https://github.com/xiaoStarlight/RUA/releases/download/v1.1.0/RUA-console-1x.mp4)
 - [手机外部视角原速视频](https://github.com/xiaoStarlight/RUA/releases/download/v1.1.0/RUA-external-1x.mp4)
-- [中文求职项目说明 PDF](https://github.com/xiaoStarlight/RUA/releases/download/v1.1.0/RUA-portfolio-zh.pdf)
+- [中文技术项目说明 PDF](https://github.com/xiaoStarlight/RUA/releases/download/v1.1.0/RUA-technical-zh.pdf)
 - [原始实验报告与末帧数据](https://github.com/xiaoStarlight/RUA/tree/main/docs/experiments/2027-01-01)
 
 ## 复现和数据
